@@ -51,15 +51,14 @@ distribution_der.income_e = result.P_alloc * reshape(repmat(param.price_e', 1800
 distribution_der.actualCost = sum(repmat(param_std.pr_dis, 1, 43200) .* result.p_dis * delta_hat_t ...
     + repmat(param_std.pr_ch, 1, 43200) .* result.p_ch * delta_hat_t, 2);
 
-distribution_der.profit = (distribution_der.vpp_income_as - distribution_der.vpp_actualCost) * ...
-    (distribution_der.alpha_cap + distribution_der.alpha_R) / sum(distribution_der.alpha_cap + distribution_der.alpha_R);
+distribution_der.revenue = distribution_der.alpha_cap + distribution_der.alpha_R;
 
 % By the type of DERs
 distribution_der.income_e = [distribution_der.income_e(1 : 2); ...
-    sum(distribution_der.income_e(3 : end - NOFTCL)); sum(distribution_der.income_e(end - 2 : end))];
+    sum(distribution_der.income_e(3 : end - NOFTCL)); sum(distribution_der.income_e(end - 2 : end))] - distribution_der.income_e_orignal;
 % By the type of DERs
 distribution_der.actualCost = [distribution_der.actualCost(1 : 2); ...
     sum(distribution_der.actualCost(3 : end - NOFTCL)); sum(distribution_der.actualCost(end - 2 : end))];
 % By the type of DERs
-distribution_der.profit = [distribution_der.profit(1 : 2); ...
-    sum(distribution_der.profit(3 : end - NOFTCL)); sum(distribution_der.profit(end - 2 : end))];
+distribution_der.revenue = [distribution_der.revenue(1 : 2); ...
+    sum(distribution_der.revenue(3 : end - NOFTCL)); sum(distribution_der.revenue(end - 2 : end))] + distribution_der.income_e;
