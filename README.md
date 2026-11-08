@@ -2,7 +2,49 @@
 
 Cite: Qixing Liu, Ruike Lyu, Zhe Zhai, Yan Shen, Xue Liu, and Hongye Guo*. Integrating Fast-Response Capability into Virtual Power Plant Operation for Ancillary Services. IEEE PowerTech 2025 Conference, Kiel, Germany: IEEE, 2025. (accepted)
 
-This repository contains the complete model (see `vpp_bidding_model.pdf`), code, and data. To run the code, you need to have MATLAB, GUROBI, and YALMIP installed.
+This repository contains the model, MATLAB implementation, and example data for the paper. The easiest way to run the included example is the one-command workflow below.
+
+## Quick start
+
+1. Install MATLAB, [YALMIP](https://yalmip.github.io/), and [Gurobi](https://www.gurobi.com/). Gurobi must be licensed and available to MATLAB.
+2. Clone or download this repository.
+3. In MATLAB, change to the repository folder and run:
+
+   ```matlab
+   run_demo
+   ```
+
+`run_demo` checks the installation, adds the repository folders to the MATLAB path, runs the ramp-constrained example using the included preprocessed data, and creates:
+
+- `results_basic/result_optimal_bid_ctrl_sep_.mat`
+- `results_basic/demo_bids.png`
+
+The optimization can take several minutes. To only check the installation:
+
+```matlab
+check_installation
+```
+
+To run without creating the figure:
+
+```matlab
+run_demo("MakePlot", false)
+```
+
+If MATLAB cannot find `run_demo`, first run `setup` from the repository folder:
+
+```matlab
+setup
+run_demo
+```
+
+## Dependencies
+
+- MATLAB with `readtable`, `readmatrix`/Excel support, and `exportgraphics`.
+- YALMIP.
+- Gurobi and a valid Gurobi license.
+
+The main optimization uses YALMIP with the Gurobi solver. The included `data_prepare/param_day_15.mat` file is sufficient for the quick-start workflow; raw-data preparation is only needed when rebuilding the processed data.
 
 ## Overview
 
@@ -38,12 +80,23 @@ Virtual power plants (VPPs) can aggregate distributed energy resources (DERs) to
   - **cal_profit_noRR.m**: Calculates profit without ramp rate constraints.
   - **cal_profit_RR.m**: Calculates profit with ramp rate constraints.
 
-## Getting Started
+## Advanced workflows
 
-1. **Install Dependencies**: Ensure you have MATLAB, GUROBI, and YALMIP installed.
-2. **Prepare Data**: Run the scripts in the `data_prepare` directory to prepare the necessary parameters and data matrices.
-3. **Run Simulations**: Use the scripts in the `optimal_bidding_control` directory to perform simulations and obtain results.
-4. **Visualize Results**: Use the scripts in the `visualise` directory to visualize and analyze the results.
+The original scripts remain available for reproducing individual cases:
+
+1. To rebuild the processed parameter file, open `data_prepare` and run `data_prepare_main.m`.
+2. To run the main ramp-constrained simulation, open `optimal_bidding_control` and run `main.m`.
+3. To run comparison cases, use `main_noRR.m`, `main_energy.m`, `main_seperate.m`, or `main_seperate_noRR.m`.
+4. To calculate profits or reproduce paper figures, use the scripts in `visualise`.
+
+The original scripts expect their containing folder to be the current MATLAB folder. For new workflows, prefer `setup` and `run_demo`, which do not depend on the current folder.
+
+## Troubleshooting
+
+- **YALMIP is missing:** add the YALMIP folder to the MATLAB path, then run `check_installation`.
+- **Gurobi is missing:** install the MATLAB interface and configure a valid license, then run `check_installation`.
+- **Optimization fails:** verify that `gurobi` runs in MATLAB and that the license is valid. The included scripts use the Gurobi solver explicitly.
+- **Excel import fails:** install MATLAB's spreadsheet/Excel support or use the included preprocessed `.mat` file and run `run_demo`.
 
 ## Contact
 
