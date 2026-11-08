@@ -1,5 +1,7 @@
 # Integrating Fast-response Capability into Virtual Power Plant Operation for Ancillary Services
 
+[简体中文](README_zh-CN.md)
+
 Cite: Qixing Liu, Ruike Lyu, Zhe Zhai, Yan Shen, Xue Liu, and Hongye Guo*. Integrating Fast-Response Capability into Virtual Power Plant Operation for Ancillary Services. IEEE PowerTech 2025 Conference, Kiel, Germany: IEEE, 2025. (accepted)
 
 This repository contains the model, MATLAB implementation, and example data for the paper. The easiest way to run the included example is the one-command workflow below.
